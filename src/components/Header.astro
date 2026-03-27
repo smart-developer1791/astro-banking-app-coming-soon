@@ -1,0 +1,39 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="shell header-shell">
+    <div class="header-frame">
+      <a href="/" class="brand-lockup" aria-label={`${site.name} home`}>
+        <span class="brand-mark">N</span>
+        <span>
+          <strong>{site.name}</strong>
+          <small>Banking app preview</small>
+        </span>
+      </a>
+
+      <nav class="nav-row" aria-label="Primary">
+        {site.nav.map((item) => (
+          <a href={item.href} class="nav-link">{item.label}</a>
+        ))}
+      </nav>
+
+      <div class="desktop-actions">
+        <a href={site.secondaryCta.href} class="button-secondary compact">Email</a>
+        <a href={site.primaryCta.href} class="button-primary compact">{site.primaryCta.label}</a>
+      </div>
+
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-nav-panel">
+          {site.nav.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+          <a href={site.secondaryCta.href}>{site.secondaryCta.label}</a>
+          <a href={site.primaryCta.href}>{site.primaryCta.label}</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

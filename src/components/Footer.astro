@@ -1,0 +1,29 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="shell pb-8 pt-10 sm:pb-10">
+  <div class="footer-frame">
+    <div>
+      <a href="/" class="brand-lockup">
+        <span class="brand-mark">N</span>
+        <span>
+          <strong>{site.name}</strong>
+          <small>Coming soon banking app</small>
+        </span>
+      </a>
+      <p class="footer-copy">
+        Northline is a calm banking app concept built as a launch-ready waitlist site on Astro.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#launch">Launch</a>
+      <a href={site.secondaryCta.href}>Contact</a>
+    </div>
+
+    <p class="footer-note">Preview experience only. Availability depends on launch readiness and market support.</p>
+  </div>
+</footer>

@@ -1,0 +1,32 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="48" x2="1126" y2="592" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10233A" />
+      <stop offset="0.58" stop-color="#0B182B" />
+      <stop offset="1" stop-color="#07111F" />
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1012 156) rotate(138.56) scale(294.608)">
+      <stop stop-color="#67E8F9" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#67E8F9" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#07111F" />
+  <circle cx="1012" cy="156" r="248" fill="url(#glow)" />
+  <rect x="48" y="48" width="1104" height="534" rx="40" fill="url(#bg)" stroke="#27415B" stroke-opacity="0.72" />
+
+  <rect x="96" y="96" width="56" height="56" rx="18" fill="#163150" stroke="#3A6A8F" />
+  <text x="124" y="126" fill="#EEF7FF" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" dominant-baseline="middle">N</text>
+  <text x="176" y="118" fill="#F8FBFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="0.18em">NORTHLINE</text>
+  <text x="176" y="148" fill="#8EA8C3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="0.22em">BANKING APP PREVIEW</text>
+
+  <rect x="96" y="194" width="204" height="36" rx="18" fill="#15384E" />
+  <text x="122" y="217" fill="#BDEFFC" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="0.18em">COMING SOON</text>
+
+  <text x="96" y="304" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">Banking that feels</text>
+  <text x="96" y="388" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">calm, clear, and</text>
+  <text x="96" y="472" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700">ready for launch.</text>
+
+  <text x="96" y="524" fill="#C4D0DE" font-family="Arial, Helvetica, sans-serif" font-size="26">Everyday spending, savings pockets, instant transfers, and card controls</text>
+  <text x="96" y="558" fill="#C4D0DE" font-family="Arial, Helvetica, sans-serif" font-size="26">in one focused mobile banking experience.</text>
+</svg>

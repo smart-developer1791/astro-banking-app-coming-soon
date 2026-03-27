@@ -1,0 +1,251 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import {
+  faqs,
+  heroHighlights,
+  launchSteps,
+  productFeatures,
+  securityPoints,
+  site
+} from '../data/site';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.legalName,
+    url: site.url,
+    email: site.email,
+    description: site.description
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: site.name,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'iOS, Android',
+    description: site.description,
+    offers: {
+      '@type': 'Offer',
+      availability: 'https://schema.org/PreOrder',
+      price: '0',
+      priceCurrency: 'USD'
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  }
+];
+---
+
+<MainLayout
+  title="Northline | Banking app coming soon"
+  description={site.description}
+  path="/"
+  schema={schema}
+>
+  <section class="shell section-space hero-space">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Banking app preview</span>
+        <h1 class="hero-title">Banking that feels calm, clear, and ready for launch.</h1>
+        <p class="hero-copy">
+          Northline is a coming-soon banking app for daily spending, savings pockets, instant transfers, and card controls in one focused mobile experience.
+        </p>
+
+        <div class="action-row">
+          <a href={site.primaryCta.href} class="button-primary">{site.primaryCta.label}</a>
+          <a href={site.secondaryCta.href} class="button-secondary">{site.secondaryCta.label}</a>
+        </div>
+
+        <p class="launch-note">{site.note}</p>
+
+        <a href="#features" class="scroll-cue">
+          <span class="scroll-cue-track" aria-hidden="true">
+            <span class="scroll-cue-dot"></span>
+          </span>
+          <span>Scroll to preview</span>
+        </a>
+
+        <div class="highlight-grid">
+          {heroHighlights.map((item) => (
+            <article class="soft-panel">
+              <p class="mini-label">{item.label}</p>
+              <h2 class="mini-title">{item.value}</h2>
+              <p class="mini-copy">{item.note}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone-shell">
+          <div class="phone-topbar">
+            <span class="brand-pill">Northline</span>
+            <span class="preview-pill">Preview</span>
+          </div>
+
+          <article class="balance-panel">
+            <p>Available balance</p>
+            <h2>$12,480.20</h2>
+            <span>Daily spending account</span>
+          </article>
+
+          <div class="mini-panels">
+            <article class="app-card">
+              <p>Rent pocket</p>
+              <strong>$1,960</strong>
+              <span>Ready for next transfer</span>
+            </article>
+            <article class="app-card">
+              <p>Card status</p>
+              <strong>Unlocked</strong>
+              <span>Limits and freeze actions available</span>
+            </article>
+          </div>
+
+          <article class="activity-panel">
+            <div class="activity-row">
+              <span>
+                <strong>Grocer Avenue</strong>
+                <small>Card payment</small>
+              </span>
+              <em>-$42.80</em>
+            </div>
+            <div class="activity-row">
+              <span>
+                <strong>Savings pocket</strong>
+                <small>Instant transfer</small>
+              </span>
+              <em>+$200.00</em>
+            </div>
+            <div class="activity-row muted">
+              <span>
+                <strong>Launch status</strong>
+                <small>Waitlist open now</small>
+              </span>
+              <em>Early access</em>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="shell section-space pt-0">
+    <div class="section-intro">
+      <span class="eyebrow">Product shape</span>
+      <h2 class="section-title">A launch stub that still tells a complete product story</h2>
+      <p class="section-copy">
+        Instead of pretending the full banking platform is already live, Northline focuses on the clearest promise: everyday money, simple savings, and dependable card control.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      {productFeatures.map((feature) => (
+        <article class="panel feature-card">
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+          <div class="chip-row">
+            {feature.bullets.map((bullet) => (
+              <span class="app-chip">{bullet}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="security" class="shell section-space pt-0">
+    <div class="security-wrap">
+      <article class="panel security-lead">
+        <span class="eyebrow">Trust</span>
+        <h2 class="section-title">Simple by design, explicit about readiness</h2>
+        <p class="section-copy compact-copy">
+          Good banking placeholders are honest. This one makes the product intention clear, keeps launch messaging restrained, and still leaves room for trust-oriented expansion later.
+        </p>
+      </article>
+
+      <div class="security-grid">
+        {securityPoints.map((point) => (
+          <article class="panel security-card">
+            <h3>{point.title}</h3>
+            <p>{point.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="launch" class="shell section-space pt-0">
+    <div class="section-intro">
+      <span class="eyebrow">Launch plan</span>
+      <h2 class="section-title">A cleaner waitlist flow beats a fake “download now” promise</h2>
+      <p class="section-copy">
+        The site is structured around the actual launch sequence, so users understand what is available now and what will open later.
+      </p>
+    </div>
+
+    <div class="launch-grid">
+      {launchSteps.map((step, index) => (
+        <article class="panel launch-card">
+          <div class="launch-head">
+            <span class="step-badge">0{index + 1}</span>
+            <span class="status-pill text-gray-700">{step.status}</span>
+          </div>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <article id="waitlist" class="panel waitlist-card">
+      <div class="waitlist-copy">
+        <span class="eyebrow">Waitlist</span>
+        <h2 class="section-title">Join early and stay close to launch updates</h2>
+        <p class="section-copy compact-copy">
+          Northline can use the first release as a clean preview site today, then expand into a fuller banking marketing surface when onboarding, support, and product detail are ready.
+        </p>
+      </div>
+
+      <div class="waitlist-actions">
+        <a href={site.secondaryCta.href} class="button-primary">Email to join</a>
+        <a href="#features" class="button-secondary">Review the preview</a>
+      </div>
+
+      <div class="chip-row waitlist-meta">
+        <span class="app-chip">Early access updates</span>
+        <span class="app-chip">Private beta notes</span>
+        <span class="app-chip">Launch status communication</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="shell section-space pt-0">
+    <div class="section-intro">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">The questions a banking app placeholder should answer clearly</h2>
+    </div>
+
+    <div class="faq-list">
+      {faqs.map((item) => (
+        <details class="faq-item panel">
+          <summary>
+            <span>{item.question}</span>
+            <span class="faq-plus min-w-[40px]">+</span>
+          </summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</MainLayout>
